@@ -1,4 +1,4 @@
-torch==2.10.0+cpu
+torch==2.10.0
 lightning==2.6.1
 pytorch-forecasting==1.6.1
 pandas==2.3.3
@@ -16,3 +16,5 @@ scikit-learn==1.8.0
 joblib==1.5.3
 pybit==5.14.0
 django==5.0.3
+protobuf==7.34.1
+sentencepiece==0.2.1

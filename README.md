@@ -7,64 +7,6 @@ The goal of this project is to provide high-accuracy, 1-minute interval Bitcoin 
 
 ---
 
-## 🏗️ Architecture & Flow
-```mermaid
-flowchart TB
-    %% Styling
-    classDef source fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#fff
-    classDef process fill:#334155,stroke:#818cf8,stroke-width:2px,color:#fff
-    classDef model fill:#4c1d95,stroke:#c084fc,stroke-width:2px,color:#fff
-    classDef output fill:#0f172a,stroke:#34d399,stroke-width:2px,color:#fff
-    classDef ui fill:#020617,stroke:#fb7185,stroke-width:2px,color:#fff
-
-    subgraph Sources ["📡 Live Data Sources"]
-        BybitWS["Bybit WebSocket<br/>(1m OHLCV)"]:::source
-        RedditAPI["Reddit API<br/>(Social Crypto Threads)"]:::source
-        BybitREST["Bybit REST API<br/>(200m Historical Warm-up)"]:::source
-    end
-
-    subgraph Ingestion ["⚙️ Feature Engineering"]
-        Candles["Candle Buffer<br/>(State Memory)"]:::process
-        Stats["Technical Extractors<br/>(MACD, ATR, BB, EMA)"]:::process
-        
-        NLP_Scraper["Text Cleaning<br/>(Slang Translation)"]:::process
-        Scores["Text Scoring<br/>(VADER + RoBERTa)"]:::process
-    end
-
-    BybitWS --> Candles
-    BybitREST --> Candles
-    Candles --> Stats
-
-    RedditAPI --> NLP_Scraper
-    NLP_Scraper --> Scores
-
-    subgraph Core ["🧠 Core AI Engine (PyTorch)"]
-        Merger["Time-Sync Feature Merger"]:::process
-        Scaler["Dynamic Live Scaler<br/>(Real-time Normalization)"]:::process
-        TFT["Temporal Fusion Transformer<br/>(Self-Attention Model)"]:::model
-    end
-
-    Stats --> Merger
-    Scores --> Merger
-    Merger --> Scaler
-    Scaler --> TFT
-
-    subgraph Outputs ["📊 Outputs & Presentation"]
-        Pred["1-Min Forecast<br/>(Price Target & Signal)"]:::output
-        XAI["XAI Interpretability<br/>(Attention Weights)"]:::output
-        JSON["dashboard_data.json<br/>(Atomic State Export)"]:::output
-        Django["Live Web Dashboard<br/>(Tailwind + Chart.js)"]:::ui
-    end
-
-    TFT --> Pred
-    TFT --> XAI
-    Pred --> JSON
-    XAI --> JSON
-    JSON --> Django
-```
-
----
-
 ## 🧠 Algorithm: Temporal Fusion Transformer (TFT)
 The core of this project is the **Temporal Fusion Transformer**, a state-of-the-art multi-horizon forecasting model.
 
@@ -120,7 +62,7 @@ python main.py
 **Terminal 2 (Web Dashboard Server):**
 Run the modern Tailwind CSS UI server.
 ```bash
-cd btc_dashboard
+cd frontend
 python manage.py runserver
 ```
 
